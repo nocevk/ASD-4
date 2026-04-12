@@ -1,3 +1,5 @@
+import math
+
 class Node:
     def __init__(self, data):
         self.data = data
@@ -14,11 +16,11 @@ class DoublyLinkedList:
         if self.head is None:
             self.head = new_node
             return
-        
+
         current = self.head
         while current.next:
             current = current.next
-            
+
         current.next = new_node
         new_node.prev = current
 
@@ -45,7 +47,7 @@ class DoublyLinkedList:
         node = self.find(key)
         if node is None:
             return False
-            
+
         if node == self.head:
             self.head = node.next
             if self.head:
@@ -59,13 +61,13 @@ class DoublyLinkedList:
 
     # ---------------------------------------------------------
     # ЗАВДАННЯ 1 (Варіант 5)
-    # Вставити 0 перед кожним числом від 2 до 7. 
+    # Вставити 0 перед кожним числом від 2 до 7.
     # Визначити суму чисел більших за 7.
     # ---------------------------------------------------------
     def task1_process(self):
         current = self.head
         sum_greater_than_7 = 0
-        
+
         while current:
             # Визначаємо суму чисел > 7
             if current.data > 7:
@@ -76,21 +78,21 @@ class DoublyLinkedList:
                 new_node = Node(0)
                 new_node.next = current
                 new_node.prev = current.prev
-                
+
                 if current.prev:
                     current.prev.next = new_node
                 else:
                     self.head = new_node
-                    
+
                 current.prev = new_node
-                
+
             current = current.next
-            
+
         return sum_greater_than_7
 
     # ---------------------------------------------------------
     # ЗАВДАННЯ 2 (Варіант 5)
-    # Визначити максимальне з елементів і вставити його після 
+    # Визначити максимальне з елементів і вставити його після
     # кожного елемента зі значенням 1.
     # ---------------------------------------------------------
     def task2_process(self):
@@ -112,11 +114,11 @@ class DoublyLinkedList:
                 new_node = Node(max_val)
                 new_node.next = current.next
                 new_node.prev = current
-                
+
                 if current.next:
                     current.next.prev = new_node
                 current.next = new_node
-                
+
                 # Перестрибуємо щойно доданий елемент, щоб уникнути зациклення
                 current = new_node.next
             else:
@@ -135,6 +137,10 @@ for val in [1, 5, 8, 3, 10, 7]:
 
 print("Початковий список:")
 list1.print_list()
+
+# Демонстрація обов'язкових операцій (пошук та видалення)
+list1.find(8)
+list1.remove(3)
 
 sum_val = list1.task1_process()
 print("Список після вставки 0 перед числами від 2 до 7:")
